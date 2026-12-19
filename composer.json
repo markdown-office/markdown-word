@@ -27,13 +27,13 @@
         "ext-gd": "*",
         "ext-mbstring": "*",
         "ext-zip": "*",
-        "league/commonmark": "^2.10",
+        "league/commonmark": "^2.10.15",
         "markdown-office/commonmark-generic-directives": "^0.4.0 || ^0.5.0",
         "phpoffice/phpword": "~1.4.0",
         "symfony/yaml": "^7.4 || ^8.1"
     },
     "require-dev": {
-        "pestphp/pest": "^5.0"
+        "pestphp/pest": "^5.4.0"
     },
     "suggest": {
         "ext-imagick": "Embeds SVG as a vector. Word holds an SVG only beside a raster of it, so something has to draw the raster; without this an SVG raises instead of going in."

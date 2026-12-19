@@ -12,7 +12,9 @@ All notable changes to this project are documented here. The format follows
   With 0.5, inline directives require brackets. Write `:icon[]{size=2}` for an
   empty label. An unclaimed `:green[]` keeps its brackets in the document.
   Block directives such as `::toc` are unchanged.
-- The development lockfile updates `league/commonmark` from 2.10.3 to 2.10.15.
+- Word requires `league/commonmark` 2.10.15 or later in the 2.x series.
+  The development lockfile uses Pest 5.4 and Symfony YAML 7.4.27 so the runtime
+  dependencies still install on PHP 8.2. The OOXML checks use Open XML SDK 3.5.1.
 
 ## [0.5.0] - 2026-11-23
 
