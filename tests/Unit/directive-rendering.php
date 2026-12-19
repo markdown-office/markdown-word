@@ -63,12 +63,15 @@ it('collapses the whitespace of an unclaimed directive, and says so', function (
         ->and(renderText(":green[a\nb]"))->toBe(':green[a b]');
 });
 
-it('drops the brackets of an unclaimed directive with an empty label', function () {
-    // `:green[]` has nothing between the brackets, so `__toString()` writes no brackets
-    // at all. A mark a reader cannot act on and cannot match, where the document is
-    // preserved, is better than the alternative on this path — which is dropping it —
-    // but it is not the same characters either.
-    expect(renderText(':green[]'))->toBe(':green');
+it('keeps an unclaimed empty directive readable by the installed parser', function () {
+    // The 0.4 parser writes :green and the 0.5 parser writes :green[]. The fallback
+    // has to preserve a directive the same parser can read back in either case.
+    $source = renderText(':green[]');
+    $node = inlineNodeOf($source);
+
+    expect($source)->toBe((string) new DirectiveInline('green'))
+        ->and($node->getName())->toBe('green')
+        ->and($node->getLabel())->toBeNull();
 });
 
 it('draws a leaf nobody claims as a paragraph of its own', function () {
@@ -87,6 +90,13 @@ it('leaves a container nobody claims transparent', function () {
     // holds Markdown, and that Markdown is the author's content; drawing the
     // fence as well would put `:note` in the document as a line of its own.
     expect(renderText(":::note\nInside the container.\n:::\n"))->toBe('Inside the container.');
+});
+
+it('preserves emoticons and prose with or without a directive node', function () {
+    // The 0.4 parser hands Word unclaimed nodes here. The 0.5 parser hands it text.
+    $sentence = 'Hello :D and :p, try :this or that.';
+
+    expect(renderText($sentence))->toBe($sentence);
 });
 
 it('leaves a colon that is not a directive alone', function () {
