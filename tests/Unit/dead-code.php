@@ -115,6 +115,7 @@ it('does not claim again what the code does not do', function (string $claim) {
     // the phrase here when you correct one, so it cannot come back.
     expect(sourcesWithClaim($claim))->toBe([]);
 })->with([
+    'empty inline labels depend on the parser' => 'the brackets of an empty label are not written',
     'code block shading goes through a paragraph style, not a Font' => 'used for code block shading',
     'the round trip loses what Word does not record' => 'the round trip is exact',
     'a link wrapping a bare image is marked by a flag nothing read' => 'imageLabel',

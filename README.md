@@ -536,7 +536,7 @@ into a `w:hyperlink` element while writing the file.
 The [Generic Directives RFC](https://talk.commonmark.org/t/generic-directives-plugins-syntax/444)
 is parsed by `CommonMarkParser`, from
 [`markdown-office/commonmark-generic-directives`](https://github.com/markdown-office/commonmark-generic-directives).
-Three shapes, told apart by their colons and by nothing else:
+The number of colons distinguishes the three shapes.
 
 ```markdown
 Ship it :badge[PRODUCTION]{type=success} today.
@@ -548,14 +548,15 @@ Inside the container.
 :::
 ```
 
-**A directive this library does not draw is drawn as the source form.** That is
-what makes the syntax safe to have on by default, and it is a real decision
-rather than an absence of one. It is the node rendered back into its own
-syntax, not the author's bytes, so three things come out slightly changed:
-attribute values are re-quoted where they were bare, runs of whitespace inside a
-label collapse, and the brackets of an empty label are not written. A sentence
-containing a directive you have not heard of therefore still reads as the
-sentence you wrote, and `:green[go   fast]` reads as `:green[go fast]`.
+**Write inline directives with brackets.** Both supported versions of the directives
+package accept `:brand[Corp]` and `:icon[]{size=2}`. Starting with 0.5, the brackets
+are required, so `:D` and `:this` stay in the text even with a strict registry.
+Block directives such as `::toc` and `::pagebreak` still work without a label.
+
+**A directive this library does not draw is drawn as the source form.** The parser
+quotes bare attribute values and Word collapses whitespace inside a label, so
+`:green[go   fast]` reads as `:green[go fast]`. For an empty label, the 0.4 parser
+writes `:green[]` back as `:green` and the 0.5 parser keeps `:green[]`.
 
 | Written | In the document |
 | --- | --- |
@@ -630,11 +631,8 @@ as it stands. So is a construct CommonMark does not call emphasis: `__ Corp__`
 and `** text**` are text, because a delimiter that opens an emphasis may not be
 followed by a space and one that closes it may not be preceded by one.
 
-**A label holds no brackets.** It ends at the first `]`, so a link cannot be in
-one — a link is written in brackets. `:brand[[Corp](https://example.com)]` is
-not a link with a styled word in it: the directive ends at `:brand` and the rest
-is ordinary Markdown. A link *around* the directive is the way to write one:
-`[:brand[Corp]](https://example.com)`.
+**A label holds no brackets.** To link a styled word, put the link *around*
+the directive, as in `[:brand[Corp]](https://example.com)`.
 
 **What this library cannot draw is drawn as its own source text.** That is the
 policy of this half, and the inline styles keep it:
@@ -833,18 +831,15 @@ The body is **Markdown** — the directive's label is parsed as inline Markdown,
 superscript reference and the body is numbered by Word, so the notes renumber
 themselves when one is inserted or deleted above.
 
-Two things about the syntax, both from the directive grammar rather than from this
-library:
+Three rules govern where a footnote goes.
 
-- **The label goes in one pair of brackets.** `:footnote[n=12]`. Written
-  `:footnote:[n=12]` the second colon starts something else and the note ends up
-  empty — which is drawn as the source form rather than as a mark pointing at
-  nothing.
+- **The label goes in one pair of brackets.** Write `:footnote[n=12]`. An extra
+  colon in `:footnote:[n=12]` leaves the text on the page without a footnote mark.
 - **A mark cannot sit flush against a word.** `plan:footnote[…]` is prose — the
   grammar leaves a colon after a word alone, because `status:error` is prose too.
   There has to be a space or punctuation in front of the colon, so the document
   reads `plan :footnote[…]` with a visible space before the mark.
-- **A mark on a line of its own is a paragraph holding a mark.** `:footnote` is an
+- **A mark on a line of its own is a paragraph holding a mark.** `:footnote[Source]` is an
   inline directive, so one between two blank lines is not an annotation of the sentence
   above it — it is a whole paragraph with nothing in it but a superscript, and a reader
   sees an empty line. Put it at the end of the sentence it belongs to.

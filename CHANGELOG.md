@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Word accepts both the 0.4 and 0.5 series of `commonmark-generic-directives`.
+  With 0.5, inline directives require brackets. Write `:icon[]{size=2}` for an
+  empty label. An unclaimed `:green[]` keeps its brackets in the document.
+  Block directives such as `::toc` are unchanged.
+- The development lockfile updates `league/commonmark` from 2.10.3 to 2.10.15.
+
 ## [0.5.0] - 2026-11-23
 
 ### Added

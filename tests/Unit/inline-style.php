@@ -9,6 +9,7 @@ use League\CommonMark\Extension\Strikethrough\StrikethroughExtension;
 use League\CommonMark\Node\Inline\Text;
 use League\CommonMark\Node\Node;
 use League\CommonMark\Parser\MarkdownParser;
+use MarkdownOffice\CommonMark\Directive\Node\DirectiveInline;
 use MarkdownWord\Configuration;
 use MarkdownWord\Configuration\Options;
 use MarkdownWord\Configuration\Styles;
@@ -420,7 +421,9 @@ it('draws a style whose attribute holds a value it cannot use as its source text
 it('draws a style with no text at all as its source text', function () {
     $config = styledConfig(['brand' => ['color' => '0B5CAB']]);
 
-    expect(renderText("A :brand[] here.\n", $config))->toBe('A :brand here.');
+    $source = (string) new DirectiveInline('brand');
+
+    expect(renderText("A :brand[] here.\n", $config))->toBe("A {$source} here.");
 });
 
 it('refuses a theme whose text styles name an attribute that does not exist', function () {
