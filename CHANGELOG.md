@@ -4,13 +4,15 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.6.0] - 2026-12-19
 
 ### Changed
 
 - Word accepts both the 0.4 and 0.5 series of `commonmark-generic-directives`.
-  With 0.5, inline directives require brackets. Write `:icon[]{size=2}` for an
-  empty label. An unclaimed `:green[]` keeps its brackets in the document.
+  The lockfile now selects 0.5.0. With 0.5, inline directives require brackets.
+  Bare names such as `:this` and emoticons such as `:D` stay in the text.
+  Write `:icon[]{size=2}` for an empty label. An unclaimed `:green[]` keeps
+  its brackets in the document.
   Block directives such as `::toc` are unchanged.
 - Word requires `league/commonmark` 2.10.15 or later in the 2.x series.
   The development lockfile uses Pest 5.4 and Symfony YAML 7.4.27 so the runtime
@@ -1552,6 +1554,7 @@ on it:
 `README.md` has the full list, and `Reverse\Options` is where each one is
 configurable.
 
+[0.6.0]: https://github.com/markdown-office/markdown-word/releases/tag/v0.6.0
 [0.5.0]: https://github.com/markdown-office/markdown-word/releases/tag/v0.5.0
 [0.4.0]: https://github.com/markdown-office/markdown-word/releases/tag/v0.4.0
 [0.3.1]: https://github.com/markdown-office/markdown-word/releases/tag/v0.3.1
