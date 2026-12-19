@@ -44,14 +44,14 @@ use MarkdownWord\Render\ParagraphStyle;
 
 it('resolves every heading level to the slot its constant names', function (int $level) {
     $styles = new Styles();
-    $constant = 'HEADING_' . $level;
+    $slot = constant(Styles::class . '::HEADING_' . $level);
 
     // The level resolves through the constant the rest of the library uses, and
     // through the name `heading()` composes from the number. A default slot is a
     // definition rather than a bare styleId — that is what the Look & Feel is —
     // so the style id named inside it is what the two sides agree on.
-    expect(ParagraphStyle::styleNameOf($styles->get(Styles::{$constant})))->toBe(['styleName' => 'Heading' . $level])
-        ->and($styles->heading($level))->toBe($styles->get(Styles::{$constant}));
+    expect(ParagraphStyle::styleNameOf($styles->get($slot)))->toBe(['styleName' => 'Heading' . $level])
+        ->and($styles->heading($level))->toBe($styles->get($slot));
 })->with([1, 2, 3, 4, 5, 6]);
 
 it('clamps a level outside one to six into the range it has slots for', function () {
@@ -141,10 +141,10 @@ it('keeps the slots a heading lookup is built from', function () {
     $slots = (new Styles())->toArray();
 
     foreach ([1, 2, 3, 4, 5, 6] as $level) {
-        $constant = 'HEADING_' . $level;
+        $slot = constant(Styles::class . '::HEADING_' . $level);
 
-        expect(Styles::{$constant})->toBe('heading.' . $level)
-            ->and($slots)->toHaveKey(Styles::{$constant});
+        expect($slot)->toBe('heading.' . $level)
+            ->and($slots)->toHaveKey($slot);
     }
 });
 
@@ -185,5 +185,5 @@ it('leaves the receiver of a slot change alone', function () {
 it('round trips through the array form', function () {
     $styles = new Styles([Styles::HEADING_1 => 'Title', Styles::CODE_FONT => ['name' => 'Fira Code']]);
 
-    expect(new Styles($styles->toArray())->toArray())->toBe($styles->toArray());
+    expect((new Styles($styles->toArray()))->toArray())->toBe($styles->toArray());
 });
